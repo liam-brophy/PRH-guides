@@ -1,14 +1,15 @@
 import { useState, useMemo } from 'react';
 import Header from './components/Header';
 import SearchBox from './components/SearchBox';
-import ExpandControls from './components/ExpandControls';
-import GuidelineSection from './components/GuidelineSection';
+import PDFLinks from './components/PDFLinks';
+import GuidelineCard from './components/GuidelineCard';
+import GuidelineModal from './components/GuidelineModal';
 import { guidelinesData } from './data/guidelinesData';
 import './App.css';
 
 function App() {
   const [searchTerm, setSearchTerm] = useState('');
-  const [expandedSections, setExpandedSections] = useState({});
+  const [selectedSection, setSelectedSection] = useState(null);
 
   // Filter sections based on search term
   const filteredSections = useMemo(() => {
@@ -26,46 +27,34 @@ function App() {
     });
   }, [searchTerm]);
 
-  // Auto-expand sections when searching
-  const shouldExpand = (sectionId) => {
-    if (searchTerm.length > 2) return true;
-    return expandedSections[sectionId] || false;
+  const handleCardClick = (section) => {
+    setSelectedSection(section);
   };
 
-  const toggleSection = (sectionId) => {
-    setExpandedSections(prev => ({
-      ...prev,
-      [sectionId]: !prev[sectionId]
-    }));
-  };
-
-  const expandAll = () => {
-    const allExpanded = {};
-    guidelinesData.forEach(section => {
-      allExpanded[section.id] = true;
-    });
-    setExpandedSections(allExpanded);
-  };
-
-  const collapseAll = () => {
-    setExpandedSections({});
+  const handleCloseModal = () => {
+    setSelectedSection(null);
   };
 
   return (
     <div className="container">
       <Header />
       <SearchBox searchTerm={searchTerm} onSearchChange={setSearchTerm} />
-      <ExpandControls onExpandAll={expandAll} onCollapseAll={collapseAll} />
+      <PDFLinks />
       <div className="content">
-        {filteredSections.map(section => (
-          <GuidelineSection
-            key={section.id}
-            section={section}
-            isExpanded={shouldExpand(section.id)}
-            onToggle={() => toggleSection(section.id)}
-          />
-        ))}
+        <div className="cards-grid">
+          {filteredSections.map(section => (
+            <GuidelineCard
+              key={section.id}
+              section={section}
+              onClick={() => handleCardClick(section)}
+            />
+          ))}
+        </div>
       </div>
+      <GuidelineModal 
+        section={selectedSection} 
+        onClose={handleCloseModal}
+      />
     </div>
   );
 }

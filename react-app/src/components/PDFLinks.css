@@ -1,0 +1,34 @@
+.pdf-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 30px 20px;
+  padding: 15px;
+  background: white;
+  border-radius: 8px;
+  border: 2px solid #FF6B35;
+}
+
+.pdf-button {
+  padding: 10px 20px;
+  background-color: #FF6B35;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.pdf-button:hover {
+  background-color: #E85A28;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transform: translateY(-2px);
+}
+
+.pdf-button:active {
+  background-color: #D14A1A;
+  transform: translateY(0);
+}

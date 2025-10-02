@@ -1,13 +1,14 @@
 .expand-all {
   text-align: center;
   padding: 15px;
-  background: #f8f9fa;
+  background: white;
   margin: 0 30px 20px;
   border-radius: 8px;
+  border: 2px solid #FF6B35;
 }
 
 .expand-all button {
-  background: #667eea;
+  background: #FF6B35;
   color: white;
   border: none;
   padding: 10px 20px;
@@ -15,9 +16,12 @@
   cursor: pointer;
   margin: 0 5px;
   font-size: 14px;
-  transition: background 0.3s;
+  font-weight: 600;
+  transition: all 0.3s;
 }
 
 .expand-all button:hover {
-  background: #5568d3;
+  background: #E85A28;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }

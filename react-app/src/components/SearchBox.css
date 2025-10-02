@@ -6,12 +6,13 @@
 .search-box input {
   width: 100%;
   padding: 12px 40px 12px 15px;
-  border: 2px solid #ddd;
+  border: 2px solid #FF6B35;
   border-radius: 8px;
   font-size: 15px;
 }
 
 .search-box input:focus {
   outline: none;
-  border-color: #667eea;
+  border-color: #E85A28;
+  box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.2);
 }
