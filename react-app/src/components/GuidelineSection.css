@@ -1,0 +1,114 @@
+.section {
+  margin-bottom: 15px;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.section:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.section-header {
+  background: #f8f9fa;
+  padding: 15px 20px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+}
+
+.section-header:hover {
+  background: #e9ecef;
+}
+
+.section-title {
+  font-weight: 600;
+  font-size: 16px;
+  color: #2a5298;
+}
+
+.toggle-icon {
+  font-size: 20px;
+  color: #667eea;
+  transition: transform 0.3s;
+}
+
+.section.active .toggle-icon {
+  transform: rotate(90deg);
+}
+
+.section-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+  background: white;
+}
+
+.section.active .section-content {
+  max-height: 2000px;
+}
+
+.section-inner {
+  padding: 20px;
+}
+
+.tags {
+  margin-bottom: 12px;
+}
+
+.tag {
+  display: inline-block;
+  padding: 4px 10px;
+  background: #e7f3ff;
+  color: #0066cc;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-right: 8px;
+  margin-bottom: 8px;
+}
+
+.tag.critical {
+  background: #ffe7e7;
+  color: #cc0000;
+}
+
+.specs {
+  margin-bottom: 12px;
+}
+
+.spec-item {
+  margin-bottom: 12px;
+  padding-left: 15px;
+  border-left: 3px solid #667eea;
+}
+
+.spec-label {
+  font-weight: 600;
+  color: #333;
+}
+
+.spec-value {
+  color: #666;
+  font-family: 'Courier New', monospace;
+}
+
+.warning-box {
+  background: #fff3cd;
+  border-left: 4px solid #ffc107;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 4px;
+}
+
+ul {
+  margin: 10px 0 10px 20px;
+}
+
+li {
+  margin: 5px 0;
+  color: #555;
+}

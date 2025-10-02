@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRH Technical Guidelines Reference</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .search-box {
+            margin: 20px 30px;
+            position: relative;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 12px 40px 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+        
+        .search-box input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .content {
+            padding: 0 30px 30px;
+        }
+        
+        .section {
+            margin-bottom: 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .section:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .section-header {
+            background: #f8f9fa;
+            padding: 15px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+        
+        .section-header:hover {
+            background: #e9ecef;
+        }
+        
+        .section-title {
+            font-weight: 600;
+            font-size: 16px;
+            color: #2a5298;
+        }
+        
+        .toggle-icon {
+            font-size: 20px;
+            color: #667eea;
+            transition: transform 0.3s;
+        }
+        
+        .section.active .toggle-icon {
+            transform: rotate(90deg);
+        }
+        
+        .section-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            background: white;
+        }
+        
+        .section.active .section-content {
+            max-height: 2000px;
+        }
+        
+        .section-inner {
+            padding: 20px;
+        }
+        
+        .tag {
+            display: inline-block;
+            padding: 4px 10px;
+            background: #e7f3ff;
+            color: #0066cc;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+        
+        .critical {
+            background: #ffe7e7;
+            color: #cc0000;
+        }
+        
+        .spec-item {
+            margin-bottom: 12px;
+            padding-left: 15px;
+            border-left: 3px solid #667eea;
+        }
+        
+        .spec-label {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .spec-value {
+            color: #666;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+        
+        .expand-all {
+            text-align: center;
+            padding: 15px;
+            background: #f8f9fa;
+            margin: 0 30px 20px;
+            border-radius: 8px;
+        }
+        
+        .expand-all button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 0 5px;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+        
+        .expand-all button:hover {
+            background: #5568d3;
+        }
+        
+        ul {
+            margin: 10px 0 10px 20px;
+        }
+        
+        li {
+            margin: 5px 0;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>PRH Technical Guidelines</h1>
+            <p>Quick Reference for Book Interiors & Images</p>
+        </header>
+        
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search guidelines... (e.g., 'resolution', 'bleed', 'naming')">
+        </div>
+        
+        <div class="expand-all">
+            <button onclick="expandAll()">Expand All</button>
+            <button onclick="collapseAll()">Collapse All</button>
+        </div>
+        
+        <div class="content">
+            
+            <div class="section" data-keywords="software version adobe indesign photoshop illustrator cc 2024">
+                <div class="section-header">
+                    <span class="section-title">📦 Software Versions (CC 2024)</span>
+                    <span class="toggle-icon">▶</span>
+                </div>
+                <div class="section-content">
+                    <div class="section-inner">
+                        <span class="tag critical">CRITICAL</span>
+                        <div class="spec-item">
+                            <div class="spec-label">InDesign:</div>
+                            <div class="spec-value">19.3 (avoid 18.4, 18.5, anything before 18.2.1)</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Photoshop:</div>
+                            <div class="spec-value">25.1</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Illustrator:</div>
+                            <div class="spec-value">28.3</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Acrobat:</div>
+                            <div class="spec-value">2024.002.20736</div>
+                        </div>
+                        <div class="warning-box">
+                            <strong>NEVER USE:</strong> Creative Cloud Storage, CC Libraries, Share for Review, or any Adobe sharing options with PRH assets
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section" data-keywords="file naming convention isbn pass pdf indesign">
+                <div class="section-header">
+                    <span class="section-title">📝 File Naming Convention</span>
+                    <span class="toggle-icon">▶</span>
+                </div>
+                <div class="section-content">
+                    <div class="section-inner">
+                        <span class="tag">FORMAT</span>
+                        <div class="spec-item">
+                            <div class="spec-label">Pattern:</div>
+                            <div class="spec-value">Title_ISBN_Content_Pass_Revision.ext</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Example:</div>
+                            <div class="spec-value">AnnaKare_9780123456789_all_1p_r1.indd</div>
+                        </div>
+                        <ul>
+                            <li><strong>Title:</strong> Max 8 chars, drop articles (The, A), no spaces</li>
+                            <li><strong>Content:</strong> all (complete), fm (front matter), tx (text), bm (back matter)</li>
+                            <li><strong>Pass:</strong> 1p, 2p, 3p, etc.</li>
+                            <li><strong>Revision:</strong> r1, r2, etc.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section" data-keywords="dimensions trim size bleed safety margins gutter">
+                <div class="section-header">
+                    <span class="section-title">📏 Dimensions & Margins</span>
+                    <span class="toggle-icon">▶</span>
+                </div>
+                <div class="section-content">
+                    <div class="section-inner">
+                        <span class="tag critical">CONFIRM WITH PRH</span>
+                        <div class="spec-item">
+                            <div class="spec-label">Bleed (all sides):</div>
+                            <div class="spec-value">0.125" (1/8" or 9pts)</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Safety margin:</div>
+                            <div class="spec-value">0.25" from trim edge</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Gutter safety:</div>
+                            <div class="spec-value">0.25" on both sides (varies by printer)</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Important details from gutter:</div>
+                            <div class="spec-value">Minimum 0.5"</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section" data-keywords="color cmyk rgb spot pantone black rich grayscale">
+                <div class="section-header">
+                    <span class="section-title">🎨 Color Specifications</span>
+                    <span class="toggle-icon">▶</span>
+                </div>
+                <div class="section-content">
+                    <div class="section-inner">
+                        <span class="tag">1-COLOR</span>
+                        <span class="tag">2-COLOR</span>
+                        <span class="tag">4-COLOR</span>
+                        
+                        <div class="spec-item">
+                            <div class="spec-label">CMYK Colorspace:</div>
+                            <div class="spec-value">GRACoL 2013</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">RGB Colorspace:</div>
+                            <div class="spec-value">Adobe RGB (1998)</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Max Ink (Uncoated):</div>
+                            <div class="spec-value">280%</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Max Ink (Coated):</div>
+                            <div class="spec-value">320%</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Rich Black:</div>
+                            <div class="spec-value">C:70% M:60% Y:30% K:100%</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Body type black:</div>
+                            <div class="spec-value">100K ONLY (never rich black)</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Minimum tint:</div>
+                            <div class="spec-value">4% per separation</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Spot Colors:</div>
+                            <div class="spec-value">Use Pantone+ Color V4 libraries</div>
+                        </div>
+                        <div class="warning-box">
+                            <strong>CRITICAL:</strong> All spot colors MUST use exact names across Photoshop, Illustrator, InDesign. "Pantone 300 CV" ≠ "Pantone 300 CVC"
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section" data-keywords="resolution dpi ppi image quality halftone line art">
+                <div class="section-header">
+                    <span class="section-title">🖼️ Image Resolution</span>
+                    <span class="toggle-icon">▶</span>
+                </div>
+                <div class="section-content">
+                    <div class="section-inner">
+                        <div class="spec-item">
+                            <div class="spec-label">Halftone images (photos, 4-color):</div>
+                            <div class="spec-value">300 dpi minimum at reproduction size</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Halftone preferred:</div>
+                            <div class="spec-value">400 dpi+ for flexibility</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Line art (vector):</div>
+                            <div class="spec-value">No resolution limit (keep as vector!)</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Line art (bitmap):</div>
+                            <div class="spec-value">1200 dpi at reproduction size</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Bitmap acceptable range:</div>
+                            <div class="spec-value">600-1200 dpi (higher = better)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section" data-keywords="fonts opentype truetype postscript hand lettering type">
+                <div class="section-header">
+                    <span class="section-title">🔤 Font Requirements</span>
+                    <span class="toggle-icon">▶</span>
+                </div>
+                <div class="section-content">
+                    <div class="section-inner">
+                        <span class="tag critical">CRITICAL</span>
+                        <div class="warning-box">
+                            <strong>FORBIDDEN:</strong> PostScript Type 1, OpenType SVG, Color Fonts, Variable Fonts, Apple Color Emoji, Adobe Fonts from CC
+                        </div>
+                        <ul>
+                            <li><strong>Accepted:</strong> OpenType and TrueType only</li>
+                            <li><strong>Must submit font list</strong> to PRH before starting</li>
+                            <li><strong>Minimum reversed type:</strong> 8pt</li>
+                            <li><strong>Black type:</strong> 100K only</li>
+                            <li><strong>4-color type tints:</strong> Max 3 colors, 8pt minimum (4 colors for large display only)</li>
+                            <li><strong>Hand lettering black:</strong> 100K breakout</li>
+                            <li><strong>Hand lettering size:</strong> Not smaller than 8pt equivalent</li>
+                            <li><strong>Reversed hand lettering:</strong> 1pt minimum stroke width</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section" data-keywords="file types psd tif jpg ai eps pdf accepted formats">
+                <div class="section-header">
+                    <span class="section-title">📄 Accepted File Types</span>
+                    <span class="toggle-icon">▶</span>
+                </div>
+                <div class="section-content">
+                    <div class="section-inner">
+                        <div class="spec-item">
+                            <div class="spec-label">Halftone (preferred):</div>
+                            <div class="spec-value">PSD, TIF</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Halftone (acceptable):</div>
+                            <div class="spec-value">Hi-res JPG</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Vector (preferred):</div>
+                            <div class="spec-value">Native AI</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Vector (acceptable):</div>
+                            <div class="spec-value">EPS, editable PDF</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">2-color spot:</div>
+                            <div class="spec-value">DCS EPS (submit test files)</div>
+                        </div>
+                        <div class="warning-box">
+                            <strong>FORBIDDEN:</strong> Word, PowerPoint, Keynote, RAW, 16-bit images
+                        </div>
+                        <ul>
+                            <li>PNG/PDF may be acceptable (PRH will review)</li>
+                            <li>Keep layered when possible</li>
+                            <li>Do NOT embed images in InDesign—always link</li>
+                            <li>Each image = separate file (no multiple images per file)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section" data-keywords="indesign settings typography hyphenation justification ligatures">
+                <div class="section-header">
+                    <span class="section-title">⚙️ InDesign Preferences</span>
+                    <span class="toggle-icon">▶</span>
+                </div>
+                <div class="section-content">
+                    <div class="section-inner">
+                        <span class="tag">REQUIRED</span>
+                        <ul>
+                            <li><strong>✓ Use Typographer's Quotes</strong></li>
+                            <li><strong>✓ Apply Leading to Entire Paragraphs</strong></li>
+                            <li><strong>Composer:</strong> Adobe Single-line Composer</li>
+                            <li><strong>Hyphenation:</strong> 5/2/3/2 or 6/3/3/2</li>
+                            <li><strong>Max hyphens in stack:</strong> 2</li>
+                            <li><strong>Ligatures:</strong> ON for serif body text</li>
+                            <li><strong>Substituted fonts:</strong> Highlight in pink</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section" data-keywords="typography standards ellipses dashes fractions quotes widows orphans">
+                <div class="section-header">
+                    <span class="section-title">📖 Typography Standards</span>
+                    <span class="toggle-icon">▶</span>
+                </div>
+                <div class="section-content">
+                    <div class="section-inner">
+                        <ul>
+                            <li><strong>Em dashes:</strong> No space before/after (Shift-Option-hyphen)</li>
+                            <li><strong>En dashes:</strong> For ranges (option-hyphen): 1952–1969</li>
+                            <li><strong>Ellipses:</strong> Don't break, don't start line with them</li>
+                            <li><strong>Fractions:</strong> Use case fractions (¾)</li>
+                            <li><strong>Quotes:</strong> Curly quotes throughout, nested quotes may need kerning</li>
+                            <li><strong>Inches/Feet:</strong> Straight quotes (Control-Shift-quote, Control-quote)</li>
+                            <li><strong>Widows:</strong> NOT allowed (last line alone at top of page)</li>
+                            <li><strong>Orphans:</strong> Allowed if 4+ characters including punctuation</li>
+                            <li><strong>Forced returns:</strong> Use soft return (Shift-Return) after word space</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section" data-keywords="page makeup space breaks subheads extracts page depth">
+                <div class="section-header">
+                    <span class="section-title">📑 Page Makeup Standards</span>
+                    <span class="toggle-icon">▶</span>
+                </div>
+                <div class="section-content">
+                    <div class="section-inner">
+                        <ul>
+                            <li><strong>Space breaks:</strong> Min 2 lines above/below. At page edge, hold with 3 bullets/rule</li>
+                            <li><strong>Subheads:</strong> Can start page, need 2 lines below if at bottom</li>
+                            <li><strong>Extracts:</strong> No space above at top, no space below at bottom</li>
+                            <li><strong>Page depth:</strong> Stay consistent. Max 3 non-standard spreads in a row</li>
+                            <li><strong>Running 1 line:</strong> Allowed long or short if necessary, but be consistent</li>
+                            <li><strong>Do NOT use:</strong> Vertical Justification in Text Frame Options</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section" data-keywords="passes workflow 1p 2p production stages">
+                <div class="section-header">
+                    <span class="section-title">🔄 Production Workflow</span>
+                    <span class="toggle-icon">▶</span>
+                </div>
+                <div class="section-content">
+                    <div class="section-inner">
+                        <div class="spec-item">
+                            <div class="spec-label">Sample Layouts:</div>
+                            <div>All design elements, export PDF in spreads with slug showing style names</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">1P (First Pass):</div>
+                            <div>Complete book with copyedited manuscript, all art in place, pagination confirmed</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">2P/3P/etc:</div>
+                            <div>Corrected pages, image adjustments swapped in</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-label">Print-ready:</div>
+                            <div>Final InDesign package with fonts/images, printer's PDF settings applied</div>
+                        </div>
+                        <div class="warning-box">
+                            <strong>Always include PDFs</strong> with packaged InDesign submissions
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section" data-keywords="idtt styles penguin markup language pml">
+                <div class="section-header">
+                    <span class="section-title">📝 IDTT Files & PRH Styles</span>
+                    <span class="toggle-icon">▶</span>
+                </div>
+                <div class="section-content">
+                    <div class="section-inner">
+                        <ul>
+                            <li>IDTT = PRH's proprietary text format from Word conversion</li>
+                            <li>Eliminates Word formatting, optimizes for typesetting</li>
+                            <li><strong>Do NOT rename</strong> style names from IDTT file</li>
+                            <li>Can edit style specs, create new styles, delete unused</li>
+                            <li>Includes special character styles: &lt;dcrit&gt;, &lt;emoji&gt;, &lt;cyr&gt;, &lt;frac&gt;, &lt;grk&gt;, &lt;heb&gt;, &lt;lang&gt;, &lt;sym&gt;</li>
+                            <li>Tables import as InDesign tables</li>
+                            <li>Footnotes remain linked</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Toggle sections
+        document.querySelectorAll('.section-header').forEach(header => {
+            header.addEventListener('click', function() {
+                this.parentElement.classList.toggle('active');
+            });
+        });
+
+        // Search functionality
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const sections = document.querySelectorAll('.section');
+            
+            sections.forEach(section => {
+                const keywords = section.getAttribute('data-keywords').toLowerCase();
+                const title = section.querySelector('.section-title').textContent.toLowerCase();
+                const content = section.querySelector('.section-inner').textContent.toLowerCase();
+                
+                if (keywords.includes(searchTerm) || title.includes(searchTerm) || content.includes(searchTerm)) {
+                    section.style.display = 'block';
+                    if (searchTerm.length > 2) {
+                        section.classList.add('active');
+                    }
+                } else {
+                    section.style.display = searchTerm ? 'none' : 'block';
+                }
+            });
+        });
+
+        function expandAll() {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.add('active');
+            });
+        }
+
+        function collapseAll() {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+        }
+    </script>
+</body>
+</html>
